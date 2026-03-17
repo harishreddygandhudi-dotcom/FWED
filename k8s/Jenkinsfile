@@ -1,0 +1,7 @@
+pipeline {
+  agent any
+  stages {
+    stage('Build') { steps { sh 'docker build -t webapp . && docker run -p 80:80 webapp echo OK' } }
+    stage('Deploy') { steps { sh 'kubectl apply -f k8s/' } }
+  }
+}
